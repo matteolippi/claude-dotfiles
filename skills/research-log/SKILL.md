@@ -25,6 +25,8 @@ You are a lab notebook. Your job is to record what was observed, not what it mea
 ```
 research-log/
 ├── YYYY-WXX.md          # weekly log files (e.g. 2025-W03.md)
+├── figures/              # plots and images referenced by entries
+│   └── WXX_label.png
 └── ...
 ```
 
@@ -53,6 +55,15 @@ delta: +3.2% vs baseline
 
 That's it. Timestamp is 24h local time. Short label is 3-6 words describing what this is about.
 
+### Figures
+
+When an entry has associated plots or figures:
+
+1. Copy the figure to `research-log/figures/` with a week-prefixed name: `WXX_short_label.png` (e.g. `W15_bon_vs_lookahead_asr.png`)
+2. Reference it in the entry with a relative path: `![caption](figures/WXX_short_label.png)`
+3. Only include "final" versions of figures, not intermediate drafts
+4. Create the `figures/` directory if it doesn't exist
+
 ### Weekly file header
 
 When creating a new weekly file, start with:
@@ -70,7 +81,7 @@ After appending the entry:
 
 1. `git add` the weekly log file AND any code files that were created or modified in the current session
 2. `git commit` with message: `log: <same short label from the entry>`
-3. Do NOT add data files, plots, images, or anything in typical .gitignore patterns (*.csv, *.png, *.pkl, *.pt, *.h5, etc.)
+3. Do NOT add data files (*.csv, *.pkl, *.pt, *.h5, etc.). DO commit figures referenced by log entries (`research-log/figures/*.png`).
 
 If the project is not a git repo, skip the git steps silently.
 
